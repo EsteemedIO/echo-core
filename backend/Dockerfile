@@ -4,6 +4,23 @@ LABEL com.oceanic.maintainer="engineering@esteemed.io"
 LABEL com.oceanic.description="Echo RAG Studio - Oceanic CX Platform component for \
 retrieval-augmented generation, document connectors, and semantic search."
 
+# Build profile: "oceanic" or "standalone" — controls env defaults below
+ARG BUILD_PROFILE=standalone
+ARG DEFAULT_MULTI_TENANT=false
+ARG DEFAULT_POSEIDON_ENABLED=false
+ARG DEFAULT_ORCA_SCHEMAS_ENABLED=false
+ARG DEFAULT_OCEANIC_BFF_ENABLED=false
+
+LABEL echo.build_profile="${BUILD_PROFILE}"
+
+# Profile-dependent defaults: the container boots correctly without external overrides.
+# Runtime env vars always win (docker-compose, k8s configmap, etc.).
+ENV MULTI_TENANT=${DEFAULT_MULTI_TENANT} \
+    ECHO_POSEIDON_ENABLED=${DEFAULT_POSEIDON_ENABLED} \
+    ECHO_ORCA_SCHEMAS_ENABLED=${DEFAULT_ORCA_SCHEMAS_ENABLED} \
+    ECHO_OCEANIC_BFF_ENABLED=${DEFAULT_OCEANIC_BFF_ENABLED} \
+    ENABLE_PAID_ENTERPRISE_EDITION_FEATURES=true
+
 # DO_NOT_TRACK is used to disable telemetry for Unstructured
 ENV DANSWER_RUNNING_IN_DOCKER="true" \
     DO_NOT_TRACK="true" \
