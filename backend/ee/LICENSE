@@ -1,0 +1,16 @@
+Cetacean Enterprise License v0.1 (DRAFT)
+
+DRAFT — Pending legal counsel review. This is not a binding license.
+
+This license applies to all files under ee/** directories in this repository.
+
+Use of this software in a commercial SaaS or managed-service offering requires
+a separate commercial agreement with Cetacean Labs.
+
+The source code in these directories is made available for reference,
+self-hosted deployment, and contribution purposes. Redistribution as part of
+a competing managed service is not permitted without a commercial license.
+
+For licensing inquiries: legal@cetaceanlabs.com
+
+Copyright (c) 2026-present Cetacean Labs. All rights reserved.
