@@ -307,6 +307,10 @@ class VespaIndex(DocumentIndex):
             services = services_template.render(
                 document_elements=doc_lines,
                 num_search_threads=str(VESPA_SEARCHER_THREADS),
+                orca_schemas_enabled=os.environ.get(
+                    "ECHO_ORCA_SCHEMAS_ENABLED", ""
+                ).lower()
+                == "true",
             )
 
         kv_store = get_shared_kv_store()
@@ -427,6 +431,10 @@ class VespaIndex(DocumentIndex):
             services = services_template.render(
                 document_elements=doc_lines,
                 num_search_threads=str(VESPA_SEARCHER_THREADS),
+                orca_schemas_enabled=os.environ.get(
+                    "ECHO_ORCA_SCHEMAS_ENABLED", ""
+                ).lower()
+                == "true",
             )
 
         kv_store = get_shared_kv_store()

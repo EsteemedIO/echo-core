@@ -1,5 +1,7 @@
 """Registry mapping for connector classes."""
 
+import os
+
 from pydantic import BaseModel
 
 from onyx.configs.constants import DocumentSource
@@ -209,9 +211,12 @@ CONNECTOR_CLASS_MAP = {
         module_path="onyx.connectors.mock_connector.connector",
         class_name="MockConnector",
     ),
-    # Oceanic Poseidon God Layer integration (Feature-031)
-    DocumentSource.POSEIDON: ConnectorMapping(
+}
+
+# Oceanic-only connectors are registered conditionally so the standalone
+# image boots without Oceanic-integration code on the import path.
+if os.environ.get("ECHO_POSEIDON_ENABLED", "").lower() == "true":
+    CONNECTOR_CLASS_MAP[DocumentSource.POSEIDON] = ConnectorMapping(
         module_path="onyx.connectors.poseidon.connector",
         class_name="PoseidonConnector",
-    ),
-}
+    )

@@ -1,11 +1,10 @@
+import os
+
 from fastapi import APIRouter
 
 from ee.onyx.server.tenants.admin_api import router as admin_router
 from ee.onyx.server.tenants.anonymous_users_api import router as anonymous_users_router
 from ee.onyx.server.tenants.billing_api import router as billing_router
-from ee.onyx.server.tenants.oceanic_provisioning_api import (
-    router as oceanic_provisioning_router,
-)
 from ee.onyx.server.tenants.team_membership_api import router as team_membership_router
 from ee.onyx.server.tenants.tenant_management_api import (
     router as tenant_management_router,
@@ -22,7 +21,14 @@ router = APIRouter()
 router.include_router(admin_router)
 router.include_router(anonymous_users_router)
 router.include_router(billing_router)
-router.include_router(oceanic_provisioning_router)
 router.include_router(team_membership_router)
 router.include_router(tenant_management_router)
 router.include_router(user_invitations_router)
+
+# Oceanic provisioning BFF — only loaded when running in Oceanic mode
+if os.environ.get("ECHO_OCEANIC_BFF_ENABLED", "").lower() == "true":
+    from ee.onyx.server.tenants.oceanic_provisioning_api import (
+        router as oceanic_provisioning_router,
+    )
+
+    router.include_router(oceanic_provisioning_router)
